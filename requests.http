@@ -1,0 +1,73 @@
+@h = http://localhost:8080/api
+### 1. Create category (super admin)
+POST {{h}}/super/categories
+Authorization: Basic super@shop.com Super@123
+Content-Type: application/json
+
+{"name":"Electronics"}
+
+### 2. Create an admin
+POST {{h}}/super/users
+Authorization: Basic super@shop.com Super@123
+Content-Type: application/json
+
+{"name":"Asha","email":"admin@shop.com","password":"Admin@123","role":"ADMIN"}
+
+### 3. Add product
+POST {{h}}/admin/products
+Authorization: Basic admin@shop.com Admin@123
+Content-Type: application/json
+
+{"name":"Keyboard","description":"Mechanical","price":2499.00,"categoryId":1,"quantity":5}
+
+### 4. Register user
+POST {{h}}/auth/register
+Content-Type: application/json
+
+{"name":"Ravi","email":"ravi@shop.com","password":"User@1234"}
+
+### 5. Browse by category
+GET {{h}}/products?categoryId=1
+
+### 6. Add to cart
+POST {{h}}/cart/items
+Authorization: Basic ravi@shop.com User@1234
+Content-Type: application/json
+
+{"productId":1,"quantity":2}
+
+### 7. Update cart item
+PUT {{h}}/cart/items/1
+Authorization: Basic ravi@shop.com User@1234
+Content-Type: application/json
+
+{"quantity":3}
+
+### 8. Add address
+POST {{h}}/addresses
+Authorization: Basic ravi@shop.com User@1234
+Content-Type: application/json
+
+{"line1":"12 MG Road","city":"Pune","state":"Maharashtra","pincode":"411001"}
+
+### 9. Validate cart
+GET {{h}}/cart/validate
+Authorization: Basic ravi@shop.com User@1234
+
+### 10. To see checkout fail, lower stock first
+PATCH {{h}}/admin/products/1/inventory
+Authorization: Basic admin@shop.com Admin@123
+Content-Type: application/json
+
+{"quantity":1}
+
+### 11. Checkout (409 after step 10; restore quantity to 5 and retry for 201)
+POST {{h}}/orders/checkout
+Authorization: Basic ravi@shop.com User@1234
+Content-Type: application/json
+
+{"addressId":1,"paymentMethod":"UPI"}
+
+### 12. View all orders
+GET {{h}}/super/orders
+Authorization: Basic super@shop.com Super@123
