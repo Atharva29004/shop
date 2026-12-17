@@ -59,7 +59,7 @@ PATCH {{h}}/admin/products/1/inventory
 Authorization: Basic admin@shop.com Admin@123
 Content-Type: application/json
 
-{"quantity":5}
+{"quantity":1}
 
 ### 11. Checkout (409 after step 10; restore quantity to 5 and retry for 201)
 POST {{h}}/orders/checkout
