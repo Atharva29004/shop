@@ -1,7 +1,13 @@
 package com.example.shop;
+
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import java.util.TimeZone;
+
 @SpringBootApplication
 public class ShopApplication {
-    public static void main(String[] args) { SpringApplication.run(ShopApplication.class, args); }
+    public static void main(String[] args) {
+        TimeZone.setDefault(TimeZone.getTimeZone("UTC"));
+        SpringApplication.run(ShopApplication.class, args);
+    }
 }
